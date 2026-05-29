@@ -1,0 +1,137 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --zomato-red:     #E23744;
+  --zomato-orange:  #FC8019;
+  --text-primary:   #1C1C1C;
+  --text-secondary: #686B78;
+  --bg-primary:     #FFFFFF;
+  --bg-surface:     #F8F8F8;
+  --border-color:   #E8E8E8;
+  --success-green:  #60B246;
+  --shadow-card:    0 1px 6px rgba(0,0,0,0.12);
+  --shadow-hover:   0 4px 12px rgba(0,0,0,0.15);
+}
+
+body {
+  @apply bg-white text-text-primary antialiased;
+}
+
+@layer base {
+  .theme {
+    --font-heading:     var(--font-sans);
+    --font-sans:     'Outfit', 'Inter', sans-serif;
+  }
+  :root {
+    --background:     1 0 0;
+    --foreground:     0.145 0 0;
+    --card:     1 0 0;
+    --card-foreground:     0.145 0 0;
+    --popover:     1 0 0;
+    --popover-foreground:     0.145 0 0;
+    --primary:     0.205 0 0;
+    --primary-foreground:     0.985 0 0;
+    --secondary:     0.97 0 0;
+    --secondary-foreground:     0.205 0 0;
+    --muted:     0.97 0 0;
+    --muted-foreground:     0.556 0 0;
+    --accent:     0.97 0 0;
+    --accent-foreground:     0.205 0 0;
+    --destructive:     0.577 0.245 27.325;
+    --border:     0.922 0 0;
+    --input:     0.922 0 0;
+    --ring:     0.708 0 0;
+    --chart-1:     0.87 0 0;
+    --chart-2:     0.556 0 0;
+    --chart-3:     0.439 0 0;
+    --chart-4:     0.371 0 0;
+    --chart-5:     0.269 0 0;
+    --radius:     0.75rem;
+    --sidebar:     0.985 0 0;
+    --sidebar-foreground:     0.145 0 0;
+    --sidebar-primary:     0.205 0 0;
+    --sidebar-primary-foreground:     0.985 0 0;
+    --sidebar-accent:     0.97 0 0;
+    --sidebar-accent-foreground:     0.205 0 0;
+    --sidebar-border:     0.922 0 0;
+    --sidebar-ring:     0.708 0 0;
+  }
+  .dark {
+    --background:     0.145 0 0;
+    --foreground:     0.985 0 0;
+    --card:     0.205 0 0;
+    --card-foreground:     0.985 0 0;
+    --popover:     0.205 0 0;
+    --popover-foreground:     0.985 0 0;
+    --primary:     0.922 0 0;
+    --primary-foreground:     0.205 0 0;
+    --secondary:     0.269 0 0;
+    --secondary-foreground:     0.985 0 0;
+    --muted:     0.269 0 0;
+    --muted-foreground:     0.708 0 0;
+    --accent:     0.269 0 0;
+    --accent-foreground:     0.985 0 0;
+    --destructive:     0.704 0.191 22.216;
+    --border:     1 0 0 / 10%;
+    --input:     1 0 0 / 15%;
+    --ring:     0.556 0 0;
+    --chart-1:     0.87 0 0;
+    --chart-2:     0.556 0 0;
+    --chart-3:     0.439 0 0;
+    --chart-4:     0.371 0 0;
+    --chart-5:     0.269 0 0;
+    --sidebar:     0.205 0 0;
+    --sidebar-foreground:     0.985 0 0;
+    --sidebar-primary:     0.488 0.243 264.376;
+    --sidebar-primary-foreground:     0.985 0 0;
+    --sidebar-accent:     0.269 0 0;
+    --sidebar-accent-foreground:     0.985 0 0;
+    --sidebar-border:     1 0 0 / 10%;
+    --sidebar-ring:     0.556 0 0;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
