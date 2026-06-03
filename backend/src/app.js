@@ -22,4 +22,6 @@ app.use('/api/enquiries', enquiryRoutes);
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
+app.get('/', (req, res) => res.json({ message: 'MessConnect API is running successfully' }));
+
 module.exports = app;

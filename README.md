@@ -1,0 +1,150 @@
+# 🍲 MessConnect
+
+**MessConnect** is a modern, premium SaaS platform designed to bridge the gap between educational institutions/hostels and local mess/kitchen vendors. 
+
+By providing a centralized directory and seamless communication tools, MessConnect allows hostels to discover the best daily meal providers in their area while empowering kitchen vendors to expand their business and manage incoming leads effortlessly.
+
+---
+
+## 🏗️ Architecture & Deployment
+
+MessConnect is built as a full-stack monorepo consisting of a modern React frontend and a robust Node.js/Express backend. 
+
+* **Live Frontend:** [https://vendorsearch.vercel.app](https://vendorsearch.vercel.app)
+* **Live API Backend:** [https://backend-one-eta-38.vercel.app](https://backend-one-eta-38.vercel.app)
+
+Both environments are fully deployed to **Vercel** with optimized serverless function handling.
+
+---
+
+## ✨ Key Features
+
+### 🏫 For Institutions & Hostels
+* **Smart Search:** Instantly discover verified food vendors operating within your specific delivery radius.
+* **Detailed Filtering:** Filter vendors by pure veg, multi-cuisine, meal types (breakfast, lunch, dinner), and pricing.
+* **Compare Profiles:** View weekly menus, FSSAI hygiene licenses, kitchen photos, student capacity, and ratings.
+* **Direct Enquiries:** Connect directly with vendors through the platform to negotiate terms and secure contracts.
+
+### 👨‍🍳 For Kitchen Vendors
+* **Premium Dashboard:** A modern SaaS-grade dashboard to manage your entire mess business.
+* **Profile Management:** Showcase your kitchen's hygiene standards, pricing per student, maximum capacity, and cuisine types.
+* **Lead Generation:** Receive and reply to enquiries directly from interested local hostels.
+* **Service Area:** Define your exact delivery radius on an interactive map to attract relevant clients.
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend (`/frontend`)
+* **Core:** React 18, Vite
+* **Styling:** Tailwind CSS (utility-first, responsive design)
+* **State Management:** Zustand (for persistent auth state)
+* **Routing:** React Router v6
+* **Components:** Custom UI library (Radix primitives, Shadcn UI inspired)
+* **Map Integration:** React-Leaflet
+* **Notifications:** Sonner (Rich Toast Notifications)
+* **Data Fetching:** Axios
+
+### Backend (`/backend`)
+* **Core:** Node.js, Express.js
+* **Database:** MongoDB Atlas (Mongoose ODM)
+* **Authentication:** JWT (Access & Refresh Tokens), bcryptjs
+* **Cloud Storage:** Cloudinary (for image/logo uploads)
+
+---
+
+## 🚀 Getting Started Locally
+
+### Prerequisites
+* Node.js (v18 or higher recommended)
+* MongoDB database (local or Atlas)
+
+### 1. Backend Setup
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Create a `.env` file with the following variables:
+   ```env
+   MONGODB_URI=your_mongodb_connection_string
+   JWT_ACCESS_SECRET=your_access_secret
+   JWT_REFRESH_SECRET=your_refresh_secret
+   JWT_ACCESS_EXPIRES=15m
+   JWT_REFRESH_EXPIRES=30d
+   CLOUDINARY_CLOUD_NAME=your_cloud_name
+   CLOUDINARY_API_KEY=your_api_key
+   CLOUDINARY_API_SECRET=your_api_secret
+   CLIENT_ORIGIN=http://localhost:5173
+   PORT=5001
+   ```
+4. Start the backend development server:
+   ```bash
+   npm run dev
+   ```
+
+### 2. Frontend Setup
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Create a `.env` file with your API URL:
+   ```env
+   VITE_API_BASE_URL=http://localhost:5001/api
+   VITE_CLOUDINARY_CLOUD_NAME=your_cloud_name
+   ```
+4. Start the frontend development server:
+   ```bash
+   npm run dev
+   ```
+5. Open your browser to `http://localhost:5173`.
+
+---
+
+## 📂 Project Structure
+
+```text
+messconnect/
+├── backend/                # Express API Backend
+│   ├── api/                # Vercel Serverless Entrypoint
+│   ├── src/
+│   │   ├── config/         # Database and third-party configs
+│   │   ├── controllers/    # Route controllers
+│   │   ├── middlewares/    # Auth and upload middlewares
+│   │   ├── models/         # Mongoose schemas (User, Vendor, Institution, Enquiry)
+│   │   ├── routes/         # Express routes
+│   │   └── app.js          # Express app configuration
+│   └── vercel.json         # Vercel deployment configuration
+├── frontend/               # React SPA Frontend
+│   ├── src/
+│   │   ├── api/            # Axios instance
+│   │   ├── components/     # UI Components
+│   │   ├── pages/          # Auth, Public, Vendor, and Institution Pages
+│   │   ├── store/          # Zustand global state
+│   │   └── App.jsx         # Router configuration
+│   ├── tailwind.config.js
+│   └── vercel.json         # Vercel SPA routing configuration
+└── README.md
+```
+
+---
+
+## 🛡️ Security & Authentication
+
+MessConnect uses a secure **Access/Refresh Token** strategy. 
+* Tokens are securely generated by the backend upon login/signup.
+* Passwords are encrypted using `bcryptjs`.
+* `GuestRoute` wrappers ensure that authenticated users cannot inadvertently access the public login or homepages.
+* `ProtectedRoute` wrappers ensure that vendors cannot access institution pages and vice versa.
+
+---
+
+## 📝 License
+This project is proprietary and intended for the MessConnect ecosystem.
